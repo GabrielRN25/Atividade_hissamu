@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='teste2.css') }}">
+</head>
+<body class="corpo-principal">
+    <header>
+        <h1>🔎 Atividade Hissamu</h1>
+    </header>
+
+    <main>
+        <section class="caixa-form">
+            <h2>Buscar informação</h2>
+            <form class="formulario" method="post" action="/" enctype="multipart/form-data">
+                <label for="item" class="texto1">Digite o que procura:</label>
+                <input type="text" id="item" name="informacao" placeholder="Ex: 1,2,3 ..." required>
+
+                <label for="arquivo" class="texto1">Anexar arquivo:</label>
+                <input type="file" id="arquivo" name="arquivo" required>
+
+                <button type="submit">Enviar</button>
+            </form>
+
+            {% if resultado %}
+                <div style="margin-top:20px; text-align:left; color:#333;">
+                    <strong>Resultado:</strong><br>
+                    {{ resultado|safe }}
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Feito por <strong>Normanha</strong> 😜</p>
+    </footer>
+</body>
+</html>
